@@ -1,0 +1,90 @@
+name: Update schema on SDK release
+
+# Triggers when the storefront-events-sdk npm package is published.
+# Also supports manual dispatch for on-demand updates.
+on:
+  workflow_dispatch:
+    inputs:
+      sdk_version:
+        description: "SDK version to update to (leave blank to use latest)"
+        required: false
+  schedule:
+    # Check weekly on Mondays at 08:00 UTC for SDK updates
+    - cron: "0 8 * * 1"
+
+jobs:
+  update-schema:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Checkout debugger repo
+        uses: actions/checkout@v4
+
+      - name: Checkout commerce-events SDK
+        uses: actions/checkout@v4
+        with:
+          repository: adobe/commerce-events
+          path: commerce-events
+          sparse-checkout: |
+            packages/storefront-events-sdk/src
+            packages/storefront-events-sdk/package.json
+            examples/events/snowplow-debugger
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run schema generator
+        id: generate
+        run: |
+          node scripts/generate-schema.js 2>&1 | tee /tmp/schema-diff.txt
+          SDK_VER=$(node -e "console.log(JSON.parse(require('fs').readFileSync('schema.json')).version)")
+          echo "sdk_version=$SDK_VER" >> "$GITHUB_OUTPUT"
+          # Check if schema.json was actually modified
+          if git diff --quiet schema.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Skip if no changes
+        if: steps.generate.outputs.changed == 'false'
+        run: |
+          echo "schema.json is already up to date for SDK v${{ steps.generate.outputs.sdk_version }}"
+
+      - name: Create pull request
+        if: steps.generate.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: schema/sdk-${{ steps.generate.outputs.sdk_version }}
+          commit-message: "chore: update schema.json for SDK v${{ steps.generate.outputs.sdk_version }}"
+          title: "chore: update schema.json for SDK v${{ steps.generate.outputs.sdk_version }}"
+          body: |
+            Automated schema update triggered by SDK version change.
+
+            **SDK version:** `${{ steps.generate.outputs.sdk_version }}`
+
+            **Changes detected:**
+            ```
+            ${{ env.SCHEMA_DIFF }}
+            ```
+
+            ## Review checklist
+            - [ ] New fields with `required: false` — should any be `required: true`?
+            - [ ] Removed fields — confirm they were intentionally removed from the SDK
+            - [ ] Updated `required` flags from Snowplow schemas — verify they match pipeline expectations
+            - [ ] Run extension locally to confirm panel renders new fields correctly
+          labels: "schema,automated"
+          add-paths: schema.json
+
+      - name: Export diff for PR body
+        if: steps.generate.outputs.changed == 'true'
+        run: |
+          echo "SCHEMA_DIFF<<EOF" >> "$GITHUB_ENV"
+          cat /tmp/schema-diff.txt >> "$GITHUB_ENV"
+          echo "EOF" >> "$GITHUB_ENV"

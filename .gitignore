@@ -1,0 +1,14 @@
+# Distribution
+*.zip
+
+# macOS
+.DS_Store
+
+# Node
+node_modules/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Commerce Events</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <div id="app">
+
+    <header id="header">
+      <div id="header-left">
+        <span id="header-title">Commerce Storefront Debugger</span>
+        <span id="sdk-status" class="sdk-badge detecting">Detecting SDK...</span>
+      </div>
+      <div id="header-right">
+        <span id="stat-fired" class="stat-pill" title="Events fired / total tracked"></span>
+        <span id="stat-issues" class="stat-pill stat-issues" title="Events with validation failures"></span>
+        <button id="btn-export" title="Export captured events as JSON" disabled>Export</button>
+        <button id="btn-theme" title="Toggle light/dark mode">☀</button>
+        <button id="btn-clear" title="Clear all captured events">Clear</button>
+      </div>
+    </header>
+
+    <div id="sdk-version-warning" style="display:none"></div>
+
+    <div id="feature-health">
+      <!-- Rendered dynamically by panel.js -->
+    </div>
+
+    <div id="main-content">
+      <div id="sidebar-panel">
+        <div id="sidebar-filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="fired">Fired</button>
+          <button class="filter-btn" data-filter="issues">Issues</button>
+        </div>
+        <div id="sidebar">
+          <!-- Rendered dynamically by panel.js -->
+        </div>
+      </div>
+
+      <div id="detail">
+        <div id="empty-state">
+          <div class="empty-icon">⬡</div>
+          <h2>Commerce Storefront Debugger</h2>
+          <p>Navigate your storefront to start capturing events.</p>
+          <p class="empty-sub">Each event will be validated against the MSE SDK schema. You will see immediately if Product Recommendations, Live Search, or Data Connection will work correctly.</p>
+          <div class="empty-hints">
+            <p class="hint-label">If events are not appearing:</p>
+            <ul>
+              <li>Ensure the MSE SDK is installed on this storefront</li>
+              <li>Check that <code>window.magentoStorefrontEvents</code> is available</li>
+              <li>The SDK status is shown in the header above</li>
+            </ul>
+          </div>
+        </div>
+        <div id="detail-content" style="display:none"></div>
+      </div>
+    </div>
+
+    <div id="status-bar">
+      <span id="status-schema"></span>
+      <span id="status-url"></span>
+      <span id="status-count"></span>
+    </div>
+
+  </div>
+
+  <script src="validator.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

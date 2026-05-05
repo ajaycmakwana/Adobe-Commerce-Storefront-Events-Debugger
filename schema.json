@@ -1,0 +1,1834 @@
+{
+  "version": "1.16.0",
+  "generatedAt": "2026-05-03T09:58:06.904Z",
+  "sidebar_groups": [
+    {
+      "key": "core",
+      "label": "Core Events",
+      "events": [
+        "page-view",
+        "product-page-view",
+        "add-to-cart",
+        "remove-from-cart",
+        "open-cart",
+        "shopping-cart-view",
+        "update-cart",
+        "initiate-checkout",
+        "place-order"
+      ]
+    },
+    {
+      "key": "live-search",
+      "label": "Live Search",
+      "events": [
+        "search-request-sent",
+        "search-response-received",
+        "search-results-view",
+        "search-product-click",
+        "search-category-click",
+        "search-suggestion-click",
+        "category-results-view"
+      ]
+    },
+    {
+      "key": "product-recs",
+      "label": "Product Recs",
+      "events": [
+        "recs-api-request-sent",
+        "recs-api-response-received",
+        "recs-unit-impression-render",
+        "recs-unit-view",
+        "recs-item-click",
+        "recs-item-add-to-cart-click"
+      ]
+    },
+    {
+      "key": "profile",
+      "label": "Profile",
+      "events": [
+        "sign-in",
+        "sign-out",
+        "create-account",
+        "edit-account"
+      ]
+    },
+    {
+      "key": "b2b",
+      "label": "B2B",
+      "events": [
+        "create-requisition-list",
+        "delete-requisition-list",
+        "add-to-requisition-list",
+        "remove-from-requisition-list"
+      ]
+    }
+  ],
+  "features": {
+    "product-recs": {
+      "label": "Product Recs",
+      "events": [
+        "page-view",
+        "product-page-view",
+        "add-to-cart",
+        "place-order",
+        "recs-api-request-sent",
+        "recs-api-response-received",
+        "recs-unit-impression-render",
+        "recs-unit-view",
+        "recs-item-click",
+        "recs-item-add-to-cart-click"
+      ],
+      "dashboards": {
+        "impressions": {
+          "label": "Impressions",
+          "requiredEvents": [
+            "page-view",
+            "recs-api-request-sent",
+            "recs-api-response-received",
+            "recs-unit-impression-render"
+          ],
+          "joinFields": [
+            "unitId"
+          ]
+        },
+        "views": {
+          "label": "Views",
+          "requiredEvents": [
+            "page-view",
+            "recs-api-request-sent",
+            "recs-api-response-received",
+            "recs-unit-impression-render",
+            "recs-unit-view"
+          ],
+          "joinFields": [
+            "unitId"
+          ]
+        },
+        "clicks": {
+          "label": "Clicks",
+          "requiredEvents": [
+            "page-view",
+            "recs-api-request-sent",
+            "recs-api-response-received",
+            "recs-item-click",
+            "recs-item-add-to-cart-click"
+          ],
+          "joinFields": [
+            "unitId"
+          ]
+        },
+        "revenue": {
+          "label": "Revenue",
+          "requiredEvents": [
+            "page-view",
+            "recs-api-request-sent",
+            "recs-api-response-received",
+            "recs-item-click",
+            "recs-item-add-to-cart-click",
+            "place-order"
+          ],
+          "joinFields": [
+            "unitId",
+            "sku",
+            "parentSku"
+          ]
+        },
+        "lt-revenue": {
+          "label": "LT Revenue",
+          "requiredEvents": [
+            "page-view",
+            "recs-api-request-sent",
+            "recs-api-response-received",
+            "recs-item-click",
+            "recs-item-add-to-cart-click",
+            "place-order"
+          ],
+          "joinFields": [
+            "unitId",
+            "sku",
+            "parentSku"
+          ]
+        },
+        "ctr": {
+          "label": "CTR",
+          "requiredEvents": [
+            "page-view",
+            "recs-api-request-sent",
+            "recs-api-response-received",
+            "recs-unit-impression-render",
+            "recs-item-click",
+            "recs-item-add-to-cart-click"
+          ],
+          "joinFields": [
+            "unitId",
+            "sku",
+            "parentSku"
+          ]
+        },
+        "vctr": {
+          "label": "vCTR",
+          "requiredEvents": [
+            "page-view",
+            "recs-api-request-sent",
+            "recs-api-response-received",
+            "recs-unit-impression-render",
+            "recs-unit-view",
+            "recs-item-click",
+            "recs-item-add-to-cart-click"
+          ],
+          "joinFields": [
+            "unitId",
+            "sku",
+            "parentSku"
+          ]
+        }
+      }
+    },
+    "live-search": {
+      "label": "Live Search",
+      "events": [
+        "page-view",
+        "search-request-sent",
+        "search-response-received",
+        "search-results-view",
+        "search-product-click",
+        "search-category-click",
+        "search-suggestion-click",
+        "category-results-view"
+      ],
+      "dashboards": {
+        "unique-searches": {
+          "label": "Unique Searches",
+          "requiredEvents": [
+            "page-view",
+            "search-request-sent",
+            "search-response-received"
+          ],
+          "joinFields": [
+            "searchRequestId"
+          ]
+        },
+        "zero-results": {
+          "label": "Zero Results",
+          "requiredEvents": [
+            "page-view",
+            "search-request-sent",
+            "search-response-received"
+          ],
+          "joinFields": [
+            "searchRequestId"
+          ]
+        },
+        "zero-results-rate": {
+          "label": "Zero Results Rate",
+          "requiredEvents": [
+            "page-view",
+            "search-request-sent",
+            "search-response-received"
+          ],
+          "joinFields": [
+            "searchRequestId"
+          ]
+        },
+        "popular-searches": {
+          "label": "Popular Searches",
+          "requiredEvents": [
+            "page-view",
+            "search-request-sent",
+            "search-response-received"
+          ],
+          "joinFields": [
+            "searchRequestId"
+          ]
+        },
+        "avg-click-position": {
+          "label": "Avg. Click Position",
+          "requiredEvents": [
+            "page-view",
+            "search-request-sent",
+            "search-response-received",
+            "search-results-view",
+            "search-product-click"
+          ],
+          "joinFields": [
+            "searchRequestId"
+          ]
+        },
+        "click-through-rate": {
+          "label": "Click-Through Rate",
+          "requiredEvents": [
+            "page-view",
+            "search-request-sent",
+            "search-response-received",
+            "search-results-view",
+            "search-product-click"
+          ],
+          "joinFields": [
+            "searchRequestId",
+            "sku",
+            "parentSku"
+          ]
+        },
+        "conversion-rate": {
+          "label": "Conversion Rate",
+          "requiredEvents": [
+            "page-view",
+            "search-request-sent",
+            "search-response-received",
+            "search-results-view",
+            "search-product-click",
+            "product-page-view",
+            "add-to-cart",
+            "place-order"
+          ],
+          "joinFields": [
+            "searchRequestId",
+            "sku",
+            "parentSku"
+          ]
+        }
+      }
+    },
+    "data-connection": {
+      "label": "Data Connection",
+      "events": [
+        "add-to-cart",
+        "open-cart",
+        "remove-from-cart",
+        "shopping-cart-view",
+        "page-view",
+        "product-page-view",
+        "initiate-checkout",
+        "place-order",
+        "sign-in",
+        "sign-out",
+        "create-account",
+        "edit-account",
+        "search-request-sent",
+        "search-response-received"
+      ],
+      "dashboards": {}
+    },
+    "b2b": {
+      "label": "B2B",
+      "events": [
+        "create-requisition-list",
+        "delete-requisition-list",
+        "add-to-requisition-list",
+        "remove-from-requisition-list"
+      ],
+      "dashboards": {}
+    }
+  },
+  "events": {
+    "page-view": {
+      "label": "Page View",
+      "description": "Fires on every page load",
+      "features": [
+        "product-recs",
+        "live-search",
+        "data-connection"
+      ],
+      "transport": [
+        "snowplow",
+        "aep"
+      ],
+      "contexts": {
+        "pageContext": {
+          "required": true
+        },
+        "storefrontInstanceContext": {
+          "required": true
+        },
+        "shopperContext": {
+          "required": false
+        }
+      }
+    },
+    "product-page-view": {
+      "label": "Product Page View",
+      "description": "When a visitor views a product detail page",
+      "features": [
+        "product-recs",
+        "data-connection"
+      ],
+      "transport": [
+        "snowplow",
+        "aep"
+      ],
+      "contexts": {
+        "pageContext": {
+          "required": true
+        },
+        "storefrontInstanceContext": {
+          "required": true
+        },
+        "productContext": {
+          "required": true
+        },
+        "shopperContext": {
+          "required": false
+        }
+      }
+    },
+    "add-to-cart": {
+      "label": "Add to Cart",
+      "description": "When a product is added to the cart",
+      "features": [
+        "product-recs",
+        "data-connection"
+      ],
+      "transport": [
+        "snowplow",
+        "aep"
+      ],
+      "contexts": {
+        "pageContext": {
+          "required": true
+        },
+        "storefrontInstanceContext": {
+          "required": true
+        },
+        "productContext": {
+          "required": true
+        },
+        "changedProductsContext": {
+          "required": true,
+          "fallback": "shoppingCartContext"
+        },
+        "shopperContext": {
+          "required": false
+        }
+      }
+    },
+    "remove-from-cart": {
+      "label": "Remove from Cart",
+      "description": "When a product is removed from the cart",
+      "features": [
+        "data-connection"
+      ],
+      "transport": [
+        "aep"
+      ],
+      "contexts": {
+        "pageContext": {
+          "required": true
+        },
+        "storefrontInstanceContext": {
+          "required": true
+        },
+        "productContext": {
+          "required": true
+        },
+        "changedProductsContext": {
+          "required": true,
+          "fallback": "shoppingCartContext"
+        }
+      }
+    },
+    "open-cart": {
+      "label": "Open Cart",
+      "description": "When the cart drawer/modal is opened",
+      "features": [
+        "data-connection"
+      ],
+      "transport": [
+        "aep"
+      ],
+      "contexts": {
+        "shoppingCartContext": {
+          "required": true
+        },
+        "storefrontInstanceContext": {
+          "required": true
+        }
+      }
+    },
+    "shopping-cart-view": {
+      "label": "Shopping Cart View",
+      "description": "When the cart page is viewed",
+      "features": [
+        "data-connection"
+      ],
+      "transport": [
+        "snowplow",
+        "aep"
+      ],
+      "contexts": {
+        "pageContext": {
+          "required": true
+        },
+        "storefrontInstanceContext": {
+          "required": true
+        },
+        "shoppingCartContext": {
+          "required": true
+        }
+      }
+    },
+    "update-cart": {
+      "label": "Update Cart",
+      "description": "When cart items or quantities are updated",
+      "features": [
+        "data-connection"
+      ],
+      "transport": [
+        "aep"
+      ],
+      "contexts": {
+        "pageContext": {
+          "required": true
+        },
+        "storefrontInstanceContext": {
+          "required": true
+        },
+        "changedProductsContext": {
+          "required": true,
+          "fallback": "shoppingCartContext"
+        }
+      }
+    },
+    "initiate-checkout": {
+      "label": "Initiate Checkout",
+      "description": "When the checkout process is started",
+      "features": [
+        "data-connection"
+      ],
+      "transport": [
+        "snowplow",
+        "aep"
+      ],
+      "contexts": {
+        "pageContext": {
+          "required": true
+        },
+        "storefrontInstanceContext": {
+          "required": true
+        },
+        "shoppingCartContext": {
+          "required": true
+        }
+      }
+    },
+    "place-order": {
+      "label": "Place Order",
+      "description": "When an order is successfully placed",
+      "features": [
+        "product-recs",
+        "live-search",
+        "data-connection"
+      ],
+      "transport": [
+        "snowplow",
+        "aep"
+      ],
+      "contexts": {
+        "pageContext": {
+          "required": true
+        },
+        "storefrontInstanceContext": {
+          "required": true
+        },
+        "orderContext": {
+          "required": true
+        },
+        "shoppingCartContext": {
+          "required": true
+        },
+        "accountContext": {
+          "required": false
+        }
+      }
+    },
+    "sign-in": {
+      "label": "Sign In",
+      "description": "When a user signs in",
+      "features": [
+        "data-connection"
+      ],
+      "transport": [
+        "aep"
+      ],
+      "contexts": {
+        "accountContext": {
+          "required": true
+        },
+        "storefrontInstanceContext": {
+          "required": true
+        }
+      }
+    },
+    "sign-out": {
+      "label": "Sign Out",
+      "description": "When a user signs out",
+      "features": [
+        "data-connection"
+      ],
+      "transport": [
+        "aep"
+      ],
+      "contexts": {
+        "storefrontInstanceContext": {
+          "required": true
+        }
+      }
+    },
+    "create-account": {
+      "label": "Create Account",
+      "description": "When a new account is registered",
+      "features": [
+        "data-connection"
+      ],
+      "transport": [
+        "aep"
+      ],
+      "contexts": {
+        "accountContext": {
+          "required": true
+        },
+        "storefrontInstanceContext": {
+          "required": true
+        }
+      }
+    },
+    "edit-account": {
+      "label": "Edit Account",
+      "description": "When account details are updated",
+      "features": [
+        "data-connection"
+      ],
+      "transport": [
+        "aep"
+      ],
+      "contexts": {
+        "accountContext": {
+          "required": true
+        },
+        "storefrontInstanceContext": {
+          "required": true
+        }
+      }
+    },
+    "search-request-sent": {
+      "label": "Search Request Sent",
+      "description": "When a search query is submitted",
+      "features": [
+        "live-search",
+        "data-connection"
+      ],
+      "transport": [
+        "snowplow"
+      ],
+      "requiredParams": [
+        "searchUnitId"
+      ],
+      "contexts": {
+        "pageContext": {
+          "required": true
+        },
+        "searchInputContext": {
+          "required": true
+        }
+      }
+    },
+    "search-response-received": {
+      "label": "Search Response Received",
+      "description": "When search results are returned from the API",
+      "features": [
+        "live-search",
+        "data-connection"
+      ],
+      "transport": [
+        "snowplow",
+        "aep"
+      ],
+      "requiredParams": [
+        "searchUnitId"
+      ],
+      "contexts": {
+        "pageContext": {
+          "required": true
+        },
+        "searchInputContext": {
+          "required": true
+        },
+        "searchResultsContext": {
+          "required": true
+        }
+      }
+    },
+    "search-results-view": {
+      "label": "Search Results View",
+      "description": "When search results are rendered and visible",
+      "features": [
+        "live-search"
+      ],
+      "transport": [
+        "snowplow"
+      ],
+      "requiredParams": [
+        "searchUnitId"
+      ],
+      "contexts": {
+        "pageContext": {
+          "required": true
+        },
+        "searchResultsContext": {
+          "required": true
+        }
+      }
+    },
+    "search-product-click": {
+      "label": "Search Product Click",
+      "description": "When a product in search results is clicked",
+      "features": [
+        "live-search"
+      ],
+      "transport": [
+        "snowplow"
+      ],
+      "requiredParams": [
+        "searchUnitId",
+        "sku"
+      ],
+      "contexts": {
+        "pageContext": {
+          "required": true
+        },
+        "searchResultsContext": {
+          "required": true
+        }
+      }
+    },
+    "search-category-click": {
+      "label": "Search Category Click",
+      "description": "When a category in search results is clicked",
+      "features": [
+        "live-search"
+      ],
+      "transport": [
+        "snowplow"
+      ],
+      "requiredParams": [
+        "searchUnitId",
+        "name"
+      ],
+      "contexts": {
+        "pageContext": {
+          "required": true
+        },
+        "searchResultsContext": {
+          "required": true
+        }
+      }
+    },
+    "search-suggestion-click": {
+      "label": "Search Suggestion Click",
+      "description": "When a search suggestion is clicked",
+      "features": [
+        "live-search"
+      ],
+      "transport": [
+        "snowplow"
+      ],
+      "requiredParams": [
+        "searchUnitId",
+        "suggestion"
+      ],
+      "contexts": {
+        "pageContext": {
+          "required": true
+        }
+      }
+    },
+    "category-results-view": {
+      "label": "Category Results View",
+      "description": "When a category listing page is viewed via Live Search",
+      "features": [
+        "live-search"
+      ],
+      "transport": [
+        "snowplow"
+      ],
+      "requiredParams": [
+        "searchUnitId"
+      ],
+      "contexts": {
+        "pageContext": {
+          "required": true
+        },
+        "searchResultsContext": {
+          "required": true
+        }
+      }
+    },
+    "recs-api-request-sent": {
+      "label": "Recs Request Sent",
+      "description": "When recommendations are requested from the API",
+      "features": [
+        "product-recs"
+      ],
+      "transport": [
+        "snowplow"
+      ],
+      "contexts": {}
+    },
+    "recs-api-response-received": {
+      "label": "Recs Response Received",
+      "description": "When recommendations API response is received",
+      "features": [
+        "product-recs"
+      ],
+      "transport": [
+        "snowplow"
+      ],
+      "contexts": {}
+    },
+    "recs-unit-impression-render": {
+      "label": "Recs Unit Render",
+      "description": "When a recommendations widget is rendered on the page",
+      "features": [
+        "product-recs"
+      ],
+      "transport": [
+        "snowplow"
+      ],
+      "requiredParams": [
+        "unitId"
+      ],
+      "contexts": {
+        "pageContext": {
+          "required": true
+        },
+        "recommendationsContext": {
+          "required": true
+        }
+      }
+    },
+    "recs-unit-view": {
+      "label": "Recs Unit View",
+      "description": "When a recommendations widget enters the visible viewport",
+      "features": [
+        "product-recs"
+      ],
+      "transport": [
+        "snowplow"
+      ],
+      "requiredParams": [
+        "unitId"
+      ],
+      "contexts": {
+        "pageContext": {
+          "required": true
+        },
+        "recommendationsContext": {
+          "required": true
+        }
+      }
+    },
+    "recs-item-click": {
+      "label": "Recs Item Click",
+      "description": "When a visitor clicks a recommended product",
+      "features": [
+        "product-recs"
+      ],
+      "transport": [
+        "snowplow"
+      ],
+      "requiredParams": [
+        "unitId",
+        "productId"
+      ],
+      "contexts": {
+        "pageContext": {
+          "required": true
+        },
+        "recommendationsContext": {
+          "required": true
+        }
+      }
+    },
+    "recs-item-add-to-cart-click": {
+      "label": "Recs Add to Cart Click",
+      "description": "When a visitor adds a recommended product to cart",
+      "features": [
+        "product-recs"
+      ],
+      "transport": [
+        "snowplow"
+      ],
+      "requiredParams": [
+        "unitId",
+        "productId"
+      ],
+      "contexts": {
+        "pageContext": {
+          "required": true
+        },
+        "recommendationsContext": {
+          "required": true
+        }
+      }
+    },
+    "create-requisition-list": {
+      "label": "Create Requisition List",
+      "description": "When a B2B requisition list is created",
+      "features": [
+        "b2b"
+      ],
+      "transport": [
+        "aep"
+      ],
+      "contexts": {
+        "requisitionListContext": {
+          "required": true
+        },
+        "storefrontInstanceContext": {
+          "required": true
+        }
+      }
+    },
+    "delete-requisition-list": {
+      "label": "Delete Requisition List",
+      "description": "When a B2B requisition list is deleted",
+      "features": [
+        "b2b"
+      ],
+      "transport": [
+        "aep"
+      ],
+      "contexts": {
+        "requisitionListContext": {
+          "required": true
+        },
+        "storefrontInstanceContext": {
+          "required": true
+        }
+      }
+    },
+    "add-to-requisition-list": {
+      "label": "Add to Requisition List",
+      "description": "When products are added to a B2B requisition list",
+      "features": [
+        "b2b"
+      ],
+      "transport": [
+        "aep"
+      ],
+      "contexts": {
+        "requisitionListContext": {
+          "required": true
+        },
+        "changedProductsContext": {
+          "required": true
+        },
+        "storefrontInstanceContext": {
+          "required": true
+        },
+        "accountContext": {
+          "required": false
+        }
+      }
+    },
+    "remove-from-requisition-list": {
+      "label": "Remove from Requisition List",
+      "description": "When products are removed from a B2B requisition list",
+      "features": [
+        "b2b"
+      ],
+      "transport": [
+        "aep"
+      ],
+      "contexts": {
+        "requisitionListContext": {
+          "required": true
+        },
+        "changedProductsContext": {
+          "required": true
+        },
+        "storefrontInstanceContext": {
+          "required": true
+        },
+        "accountContext": {
+          "required": false
+        }
+      }
+    }
+  },
+  "contexts": {
+    "pageContext": {
+      "label": "Page",
+      "fields": {
+        "pageType": {
+          "type": "string",
+          "required": true,
+          "description": "Type of page (e.g. product, cart, checkout, search, cms)"
+        },
+        "pageName": {
+          "type": "string",
+          "required": false
+        },
+        "eventType": {
+          "type": "string",
+          "required": false,
+          "enum": [
+            "pageUnload",
+            "visibilityHidden"
+          ]
+        },
+        "maxXOffset": {
+          "type": "number",
+          "required": false
+        },
+        "maxYOffset": {
+          "type": "number",
+          "required": false
+        },
+        "minXOffset": {
+          "type": "number",
+          "required": false
+        },
+        "minYOffset": {
+          "type": "number",
+          "required": false
+        },
+        "ping_interval": {
+          "type": "number",
+          "required": false
+        },
+        "pings": {
+          "type": "number",
+          "required": false
+        }
+      }
+    },
+    "storefrontInstanceContext": {
+      "label": "Storefront Instance",
+      "fields": {
+        "environmentId": {
+          "type": "string",
+          "required": true,
+          "description": "Unique environment ID from Adobe Commerce SaaS configuration"
+        },
+        "instanceId": {
+          "type": "string",
+          "required": false
+        },
+        "environment": {
+          "type": "string",
+          "required": true,
+          "enum": [
+            "Production",
+            "Testing"
+          ],
+          "description": "Must be exactly 'Production' or 'Testing'"
+        },
+        "storeUrl": {
+          "type": "string",
+          "required": true,
+          "description": "Base URL of the store"
+        },
+        "websiteId": {
+          "type": "number",
+          "required": true,
+          "description": "Commerce website ID"
+        },
+        "websiteCode": {
+          "type": "string",
+          "required": false
+        },
+        "storeId": {
+          "type": "number",
+          "required": true,
+          "description": "Commerce store ID"
+        },
+        "storeCode": {
+          "type": "string",
+          "required": false
+        },
+        "storeViewId": {
+          "type": "number",
+          "required": true,
+          "description": "Commerce store view ID"
+        },
+        "storeViewCode": {
+          "type": "string",
+          "required": false
+        },
+        "websiteName": {
+          "type": "string",
+          "required": true,
+          "description": "Commerce website name"
+        },
+        "storeName": {
+          "type": "string",
+          "required": true,
+          "description": "Commerce store name"
+        },
+        "storeViewName": {
+          "type": "string",
+          "required": true,
+          "description": "Commerce store view name"
+        },
+        "baseCurrencyCode": {
+          "type": "string",
+          "required": true,
+          "description": "Base currency code (e.g. USD)"
+        },
+        "storeViewCurrencyCode": {
+          "type": "string",
+          "required": true,
+          "description": "Store view currency code (e.g. USD)"
+        },
+        "catalogExtensionVersion": {
+          "type": "string",
+          "required": false
+        },
+        "locale": {
+          "type": "string",
+          "required": false
+        },
+        "storefrontTemplate": {
+          "type": "string",
+          "required": false,
+          "enum": [
+            "Luma",
+            "EDS",
+            "Hyva",
+            "AEM CIF",
+            "Franklin",
+            "PWA Studio",
+            "Other"
+          ],
+          "description": "Storefront type being used"
+        },
+        "viewId": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    "productContext": {
+      "label": "Product",
+      "fields": {
+        "productId": {
+          "type": "number",
+          "required": false,
+          "description": "Commerce product ID"
+        },
+        "name": {
+          "type": "string",
+          "required": true,
+          "description": "Product name"
+        },
+        "sku": {
+          "type": "string",
+          "required": true,
+          "description": "Product SKU"
+        },
+        "topLevelSku": {
+          "type": "string",
+          "required": true,
+          "description": "Parent SKU for configurable/grouped products — needed for Revenue dashboard join"
+        },
+        "specialToDate": {
+          "type": "string",
+          "required": false
+        },
+        "specialFromDate": {
+          "type": "string",
+          "required": false
+        },
+        "newToDate": {
+          "type": "string",
+          "required": false
+        },
+        "newFromDate": {
+          "type": "string",
+          "required": false
+        },
+        "createdAt": {
+          "type": "string",
+          "required": false
+        },
+        "updatedAt": {
+          "type": "string",
+          "required": false
+        },
+        "manufacturer": {
+          "type": "string",
+          "required": false
+        },
+        "countryOfManufacture": {
+          "type": "string",
+          "required": false
+        },
+        "categories": {
+          "type": "array",
+          "required": false,
+          "description": "Product category paths"
+        },
+        "productType": {
+          "type": "string",
+          "required": false,
+          "description": "Product type (simple, configurable, bundle, etc.)"
+        },
+        "pricing": {
+          "type": "object",
+          "required": false,
+          "description": "Pricing object — required fields apply when pricing is present",
+          "fields": {
+            "regularPrice": {
+              "type": "number",
+              "required": true,
+              "description": "Regular (non-sale) price"
+            },
+            "currencyCode": {
+              "type": "string",
+              "required": true,
+              "description": "ISO currency code"
+            },
+            "minimalPrice": {
+              "type": "number",
+              "required": false
+            },
+            "maximalPrice": {
+              "type": "number",
+              "required": false
+            },
+            "specialPrice": {
+              "type": "number",
+              "required": false
+            }
+          }
+        },
+        "canonicalUrl": {
+          "type": "string",
+          "required": false,
+          "description": "Canonical URL of the product page"
+        },
+        "mainImageUrl": {
+          "type": "string",
+          "required": false,
+          "description": "URL of the main product image"
+        }
+      }
+    },
+    "shoppingCartContext": {
+      "label": "Shopping Cart",
+      "fields": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "description": "Cart ID / quote ID"
+        },
+        "items": {
+          "type": "array",
+          "required": false,
+          "description": "Cart line items",
+          "items": {
+            "id": {
+              "type": "string",
+              "required": true
+            },
+            "quantity": {
+              "type": "number",
+              "required": true
+            },
+            "formattedPrice": {
+              "type": "string",
+              "required": true
+            },
+            "product": {
+              "type": "object",
+              "required": true,
+              "fields": {
+                "name": {
+                  "type": "string",
+                  "required": true
+                },
+                "sku": {
+                  "type": "string",
+                  "required": true
+                }
+              }
+            }
+          }
+        },
+        "prices": {
+          "type": "object",
+          "required": false
+        },
+        "totalQuantity": {
+          "type": "number",
+          "required": true,
+          "description": "Total number of items in cart"
+        },
+        "possibleOnepageCheckout": {
+          "type": "boolean",
+          "required": false
+        },
+        "giftMessageSelected": {
+          "type": "boolean",
+          "required": false
+        },
+        "giftWrappingSelected": {
+          "type": "boolean",
+          "required": false
+        },
+        "source": {
+          "type": "string",
+          "required": false
+        },
+        "discountAmount": {
+          "type": "number",
+          "required": false
+        }
+      }
+    },
+    "changedProductsContext": {
+      "label": "Changed Products",
+      "fields": {
+        "items": {
+          "type": "array",
+          "required": true,
+          "minLength": 1,
+          "description": "Products that were added/removed/changed",
+          "items": {
+            "quantity": {
+              "type": "number",
+              "required": true
+            },
+            "product": {
+              "type": "object",
+              "required": true,
+              "fields": {
+                "name": {
+                  "type": "string",
+                  "required": true
+                },
+                "sku": {
+                  "type": "string",
+                  "required": true
+                },
+                "productId": {
+                  "type": "number",
+                  "required": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "orderContext": {
+      "label": "Order",
+      "fields": {
+        "appliedCouponCode": {
+          "type": "string",
+          "required": false,
+          "description": "Coupon code if applied"
+        },
+        "email": {
+          "type": "string",
+          "required": false,
+          "description": "Customer email address"
+        },
+        "grandTotal": {
+          "type": "number",
+          "required": true,
+          "description": "Order grand total including tax and shipping"
+        },
+        "orderId": {
+          "type": "string",
+          "required": true,
+          "description": "Commerce order increment ID"
+        },
+        "orderType": {
+          "type": "string",
+          "required": false,
+          "enum": [
+            "checkout",
+            "instant_purchase"
+          ]
+        },
+        "otherTax": {
+          "type": "number",
+          "required": true,
+          "description": "Other tax amount"
+        },
+        "paymentMethodCode": {
+          "type": "string",
+          "required": false,
+          "description": "Payment method code"
+        },
+        "paymentMethodName": {
+          "type": "string",
+          "required": false,
+          "description": "Payment method display name"
+        },
+        "payments": {
+          "type": "array",
+          "required": false
+        },
+        "salesTax": {
+          "type": "number",
+          "required": true,
+          "description": "Sales tax amount"
+        },
+        "shipping": {
+          "type": "object",
+          "required": false
+        },
+        "subtotalExcludingTax": {
+          "type": "number",
+          "required": true,
+          "description": "Subtotal before tax"
+        },
+        "subtotalIncludingTax": {
+          "type": "number",
+          "required": true,
+          "description": "Subtotal after tax"
+        },
+        "discountAmount": {
+          "type": "number",
+          "required": false,
+          "description": "Discount amount"
+        },
+        "taxAmount": {
+          "type": "number",
+          "required": false
+        }
+      }
+    },
+    "accountContext": {
+      "label": "Account",
+      "fields": {
+        "firstName": {
+          "type": "string",
+          "required": true,
+          "description": "Customer first name"
+        },
+        "lastName": {
+          "type": "string",
+          "required": true,
+          "description": "Customer last name"
+        },
+        "billingAddress": {
+          "type": "object",
+          "required": false
+        },
+        "shippingAddress": {
+          "type": "object",
+          "required": false
+        },
+        "emailAddress": {
+          "type": "string",
+          "required": false,
+          "description": "Customer email address"
+        },
+        "phoneNumber": {
+          "type": "string",
+          "required": false
+        },
+        "countryCode": {
+          "type": "string",
+          "required": false
+        },
+        "accountId": {
+          "type": "string",
+          "required": false,
+          "description": "Commerce customer ID"
+        },
+        "accountType": {
+          "type": "string",
+          "required": false,
+          "description": "Account type (e.g. individual, company)"
+        },
+        "company": {
+          "type": "string",
+          "required": false
+        },
+        "customerGroup": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    "searchInputContext": {
+      "label": "Search Input",
+      "fields": {
+        "units": {
+          "type": "array",
+          "required": true,
+          "minLength": 1,
+          "description": "One entry per search unit on the page",
+          "items": {
+            "searchUnitId": {
+              "type": "string",
+              "required": true,
+              "description": "Unique identifier for the search widget (e.g. 'productPage', 'searchPopover')"
+            },
+            "searchRequestId": {
+              "type": "string",
+              "required": true,
+              "description": "UUID for this specific search request — used to join request with response"
+            },
+            "phrase": {
+              "type": "string",
+              "required": true,
+              "description": "The search query string"
+            },
+            "queryTypes": {
+              "type": "array",
+              "required": true,
+              "minLength": 1,
+              "description": "Types of results requested: products, suggestions, categories"
+            },
+            "pageSize": {
+              "type": "number",
+              "required": true,
+              "description": "Number of results per page"
+            },
+            "currentPage": {
+              "type": "number",
+              "required": true,
+              "description": "Current page number (1-based)"
+            }
+          }
+        }
+      }
+    },
+    "searchResultsContext": {
+      "label": "Search Results",
+      "fields": {
+        "units": {
+          "type": "array",
+          "required": true,
+          "minLength": 1,
+          "description": "Search results per unit — must match searchInputContext.units by searchUnitId",
+          "items": {
+            "searchUnitId": {
+              "type": "string",
+              "required": true,
+              "description": "Must match the searchUnitId from the request"
+            },
+            "searchRequestId": {
+              "type": "string",
+              "required": true,
+              "description": "Must match the searchRequestId from the request"
+            },
+            "products": {
+              "type": "array",
+              "required": true,
+              "description": "Product results"
+            },
+            "categories": {
+              "type": "array",
+              "required": true,
+              "description": "Category results"
+            },
+            "suggestions": {
+              "type": "array",
+              "required": true,
+              "description": "Search suggestion results"
+            },
+            "page": {
+              "type": "number",
+              "required": true,
+              "description": "Current results page"
+            },
+            "perPage": {
+              "type": "number",
+              "required": true,
+              "description": "Results per page"
+            }
+          }
+        }
+      }
+    },
+    "recommendationsContext": {
+      "label": "Recommendations",
+      "fields": {
+        "units": {
+          "type": "array",
+          "required": true,
+          "minLength": 1,
+          "description": "One entry per recommendations widget on the page",
+          "items": {
+            "unitId": {
+              "type": "string",
+              "required": true,
+              "description": "Unique identifier for the recommendations widget"
+            },
+            "unitName": {
+              "type": "string",
+              "required": true,
+              "description": "Display name of the unit"
+            },
+            "unitType": {
+              "type": "string",
+              "required": true,
+              "description": "Recommendation type (e.g. most-viewed, bought-this-bought-that)"
+            },
+            "typeId": {
+              "type": "string",
+              "required": true,
+              "description": "Internal type identifier"
+            },
+            "totalProducts": {
+              "type": "number",
+              "required": true,
+              "description": "Total products available for this unit"
+            },
+            "primaryProducts": {
+              "type": "number",
+              "required": true,
+              "description": "Number of primary products returned"
+            },
+            "backupProducts": {
+              "type": "number",
+              "required": true,
+              "description": "Number of backup products returned"
+            },
+            "pagePlacement": {
+              "type": "string",
+              "required": false,
+              "description": "Where on the page the widget appears"
+            },
+            "products": {
+              "type": "array",
+              "required": true,
+              "minLength": 1,
+              "description": "Recommended products",
+              "items": {
+                "rank": {
+                  "type": "number",
+                  "required": true,
+                  "description": "Product rank in the recommendation"
+                },
+                "score": {
+                  "type": "number",
+                  "required": true,
+                  "description": "Recommendation score"
+                },
+                "sku": {
+                  "type": "string",
+                  "required": true,
+                  "description": "Product SKU"
+                },
+                "name": {
+                  "type": "string",
+                  "required": true,
+                  "description": "Product name"
+                },
+                "productId": {
+                  "type": "number",
+                  "required": true,
+                  "description": "Commerce product ID"
+                },
+                "url": {
+                  "type": "string",
+                  "required": true,
+                  "description": "Product page URL"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "shopperContext": {
+      "label": "Shopper",
+      "fields": {
+        "shopperId": {
+          "type": "string",
+          "required": true,
+          "enum": [
+            "logged-in",
+            "guest"
+          ],
+          "description": "Shopper authentication state"
+        }
+      }
+    },
+    "requisitionListContext": {
+      "label": "Requisition List",
+      "fields": {
+        "id": {
+          "type": "string",
+          "required": true,
+          "description": "Requisition list ID"
+        },
+        "name": {
+          "type": "string",
+          "required": false,
+          "description": "Requisition list name"
+        },
+        "description": {
+          "type": "string",
+          "required": false,
+          "description": "Requisition list description"
+        }
+      }
+    },
+    "orderPageContext": {
+      "label": "orderPageContext",
+      "fields": {
+        "items": {
+          "type": "array",
+          "required": false
+        }
+      }
+    },
+    "requisitionListItemsContext": {
+      "label": "requisitionListItemsContext",
+      "fields": {
+        "items": {
+          "type": "array",
+          "required": false
+        }
+      }
+    },
+    "aepContext": {
+      "label": "aepContext",
+      "fields": {
+        "imsOrgId": {
+          "type": "string",
+          "required": false
+        },
+        "datastreamId": {
+          "type": "string",
+          "required": false
+        },
+        "webSdkName": {
+          "type": "string",
+          "required": false
+        },
+        "edgeDomain": {
+          "type": "string",
+          "required": false
+        },
+        "identityMap": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    "channelContext": {
+      "label": "channelContext",
+      "fields": {
+        "_id": {
+          "type": "string",
+          "required": false
+        },
+        "_type": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    "categoryContext": {
+      "label": "categoryContext",
+      "fields": {
+        "name": {
+          "type": "string",
+          "required": false
+        },
+        "urlKey": {
+          "type": "string",
+          "required": false
+        },
+        "urlPath": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    "customUrlContext": {
+      "label": "customUrlContext",
+      "fields": {
+        "customUrl": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    "dataServicesExtensionContext": {
+      "label": "dataServicesExtensionContext",
+      "fields": {
+        "version": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    "debugContext": {
+      "label": "debugContext",
+      "fields": {
+        "eventId": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    "eventForwardingContext": {
+      "label": "eventForwardingContext",
+      "fields": {
+        "commerce": {
+          "type": "boolean",
+          "required": false
+        },
+        "aep": {
+          "type": "boolean",
+          "required": false
+        }
+      }
+    },
+    "experiencePlatformConnectorExtensionContext": {
+      "label": "experiencePlatformConnectorExtensionContext",
+      "fields": {
+        "version": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    "magentoExtensionContext": {
+      "label": "magentoExtensionContext",
+      "fields": {
+        "magentoExtensionVersion": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    "recommendationsExtensionContext": {
+      "label": "recommendationsExtensionContext",
+      "fields": {
+        "version": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    "referrerUrlContext": {
+      "label": "referrerUrlContext",
+      "fields": {
+        "referrerUrl": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    "searchExtensionContext": {
+      "label": "searchExtensionContext",
+      "fields": {
+        "version": {
+          "type": "string",
+          "required": false
+        }
+      }
+    }
+  }
+}
